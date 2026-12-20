@@ -1,57 +1,47 @@
 ---
 title: "Week 7 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-13
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 7 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Review fundamental database concepts and distinguish between RDBMS/NoSQL and OLTP/OLAP
+* Learn about Amazon RDS, Amazon Aurora, Amazon Redshift, and Amazon ElastiCache
+* Practice launching RDS, and backing up and restoring data
+* Practice schema conversion and migrating an Oracle database to Aurora (PostgreSQL-compatible) using AWS SCT and AWS DMS
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | ---- | ---------- | --------------- | ------------------ |
+| 2   | - Review basic database concepts:<br>&emsp; + Primary Key, Foreign Key, Index, Partition, Execution Plan, Log, Buffer.<br>&emsp; + RDBMS vs. NoSQL, OLTP vs. OLAP. | 09/11/2026 | 09/11/2026 | <http://www.youtube.com/watch?v=OOD2RwWuLRw> |
+| 3   | - Learn about Amazon RDS and Amazon Aurora:<br>&emsp; + RDS: Automated Backup, Multi-AZ, Read Replica.<br>&emsp; + Aurora: Cluster Volume, Backtrack, Fast Cloning, Global Database. | 10/11/2026 | 10/11/2026 | <http://www.youtube.com/watch?v=qbrobQZrokY> |
+| 4   | - Learn about Amazon Redshift and Amazon ElastiCache:<br>&emsp; + Redshift: MPP architecture, Columnar Storage, Redshift Spectrum.<br>&emsp; + ElastiCache: Redis, Memcached, caching logic. | 11/11/2026 | 11/11/2026 | <http://www.youtube.com/watch?v=UvdiRW34aNI> |
+| 5   | - **Practice:** Amazon RDS<br>&emsp; + Create a VPC, Security Group, DB Subnet Group, RDS, and EC2.<br>&emsp; + Deploy an application, back up and restore data.<br>&emsp; + Clean up resources. | 12/11/2026 | 12/11/2026 | <https://000005.awsfcaj.com/vi/> |
+| 6   | - **Practice:** Database Schema Conversion & Migration<br>&emsp; + Prepare the environment and install SCT.<br>&emsp; + Convert the Oracle schema to Aurora (PostgreSQL-compatible).<br>&emsp; + Migrate data using DMS and clean up resources. | 13/11/2026 | 13/11/2026 | <https://000043.awsfcaj.com/> |
 
 ### Week 7 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Grasped fundamental database concepts:
+  * Primary Key, Foreign Key, Normalization, Index, Partition, Execution Plan, Log, Buffer
+  * RDBMS (fixed schema, ACID, vertical scaling) and NoSQL (dynamic schema, BASE, horizontal scaling)
+  * OLTP serves transaction processing, while OLAP (Data Warehouse) serves analytics
 
-* Successfully created and configured an AWS Free Tier account.
+* Understood Amazon RDS and Amazon Aurora:
+  * RDS is a managed relational database service used for OLTP, supporting Automated Backup, Multi-AZ (synchronous, automatic failover), and Read Replica (asynchronous, offloads read traffic)
+  * Aurora replicates at the storage layer across 3 AZs, has no replication lag, delivers higher performance than RDS, and adds Backtrack, Fast Cloning, and Global Database
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+* Understood Amazon Redshift and Amazon ElastiCache:
+  * Redshift is a data warehouse for OLAP, using MPP architecture and columnar storage; Redshift Spectrum queries data on S3
+  * ElastiCache is an in-memory cache (Redis, Memcached) placed in front of the DB to speed up reads, and requires designing the caching logic yourself
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+* Practiced with Amazon RDS:
+  * Learned how to create an RDS instance in a VPC with a DB Subnet Group and connect it to an application on EC2
+  * Learned how to back up and restore using Snapshots and clean up resources
 
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Practiced schema conversion and data migration:
+  * SCT converts the schema and code objects into a format compatible with the target DB
+  * DMS migrates data from the source to the target while the source DB remains operational
+  * Learned the workflow: install SCT, convert the schema, create a replication instance, endpoints, and a migration task, verify the data, and clean up resources

@@ -1,59 +1,42 @@
 ---
 title: "Worklog Tuần 1"
-date: 2024-01-01
+date: 2026-10-02
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
 
 ### Mục tiêu tuần 1:
-
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Nắm các quy định của đơn vị thực tập
+* Lập nhóm và làm quen với các thành viên khác trong cộng đồng First Cloud AI Journey
+* Hiểu các kiến thức tổng quan về điện toán đám mây
 
 ### Các công việc cần triển khai trong tuần này:
 | Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| 4   | - Đọc và ghi nhận các nội quy, quy định tại đơn vị thực tập, hướng dẫn sử dụng portal | 30/09/2026   | 30/09/2026 | <https://hcm-rules.awsfcaj.com/>
+| 5   | - Thành lập nhóm và làm quen với các thành viên trong cộng đồng First Cloud AI Journey <br> - Tìm hiểu tổng quan về Cost Management, AWS Pricing Calculator, Cơ chế quản lý chi phí, Billing Conductor, Billing Group <br> - Học cú pháp markdown và cách xây web tĩnh với hugo | 01/10/2026   | 01/10/2026      | <https://youtu.be/AQlsd0nWdZk?si=oNVAe1eNajb8jLtK/> <br> <br> <https://youtu.be/mXRqgMr_97U?si=_j0uuA5YJLsoeJs3/> |
+| 6   | - Tìm hiểu các khái niệm cơ bản về điện toán đám mây, hạ tầng toàn cầu của AWS, lợi ích của điện toán đám mây | 02/10/2026| 02/10/2026 | <https://www.youtube.com/watch?v=HxYZAK1coOI/> <br> <br> <https://youtu.be/pjr5a-HYAjI?si=xI1u0FlkG1cZ3u98/> |
 
 ### Kết quả đạt được tuần 1:
+* Ghi nhận các nội quy, quy định tại đơn vị thực tập
+  * Quy định về chuyên cần và điểm danh
+  * Quy định về thời gian và lịch thực tập
+  * Quy định về trang phục và tác phong
+  * Quy định về ra vào văn phòng
+  * Quy định về ăn uống và sử dụng đồ dùng
+  * Quy định về việc sử dụng nhà vệ sinh
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Hiểu cách sử dụng các tính năng quan trọng trên portal
+  * Cách đăng ký lên văn phòng thực tập / dự sự kiện
+  * Cách cập nhật thông tin cá nhân
+  * Check-in và check-out khi lên văn phòng thực tập
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Hiểu cách dùng Hugo và Markdown để xây dựng website tĩnh, áp dụng vào trình bày worklog và workshop
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Hiểu điện toán đám mây là gì, lợi ích khi sử dụng điện toán đám mây và nắm được các khái niệm cơ bản về: 
+  * Trung tâm dữ liệu
+  * Availability Zone
+  * Region
+  * Edge Locations

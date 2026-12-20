@@ -1,58 +1,46 @@
 ---
 title: "Worklog Tuần 6"
-date: 2024-01-01
-weight: 1
+date: 2026-11-06
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 6:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Tìm hiểu AWS Security Hub: Khái niệm, chi phí, các tiêu chuẩn bảo mật
+* Thực hành kích hoạt Security Hub, xem điểm từng bộ tiêu chuẩn và dọn dẹp tài nguyên
+* Thực hành tối ưu chi phí EC2 bằng AWS Lambda: tự động tắt/bật EC2 instance theo lịch, thông báo qua Slack
+* Tìm hiểu và thực hành quản lý tài nguyên bằng Tag và AWS Resource Groups
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --------- | ------------ | --------------- | -------------- |
+| 2 | - Tìm hiểu tổng quan về AWS Security Hub và các tiêu chuẩn bảo mật.<br>- **Thực hành:**<br>&emsp; + Kích hoạt Security Hub.<br>&emsp; + Xem điểm từng bộ tiêu chuẩn.<br>&emsp; + Dọn dẹp tài nguyên. | 02/11/2026 | 02/11/2026 | <https://000018.awsfcaj.com/vi/> |
+| 3 | - **Thực hành:** Tối ưu chi phí EC2 với Lambda (phần chuẩn bị)<br>&emsp; + Tạo VPC, Security Group, EC2 instance.<br>&emsp; + Tạo Incoming Webhook trên Slack.<br>&emsp; + Gắn tag cho instance và tạo IAM Role cho Lambda. | 03/11/2026 | 03/11/2026 | <https://000022.awsfcaj.com/> |
+| 4 | - **Thực hành:** Tối ưu chi phí EC2 với Lambda (phần triển khai)<br>&emsp; + Tạo 2 Lambda function (Python) để tắt và bật EC2 instance theo lịch.<br>&emsp; + Kiểm tra kết quả.<br>&emsp; + Dọn dẹp tài nguyên. | 04/11/2026 | 04/11/2026 | <https://000022.awsfcaj.com/5-createlambdafunction/> |
+| 5 | - Tìm hiểu tổng quan về Tag và AWS Resource Groups.<br>- **Thực hành:** Sử dụng Tag trên Console<br>&emsp; + Tạo EC2 instance kèm thẻ.<br>&emsp; + Quản lý thẻ với tài nguyên AWS.<br>&emsp; + Lọc tài nguyên theo thẻ. | 05/11/2026 | 05/11/2026 | <https://000027.awsfcaj.com/vi/> |
+| 6 | - **Thực hành:**<br>&emsp; + Sử dụng thẻ với AWS CLI.<br>&emsp; + Tạo Resource Group.<br>&emsp; + Dọn dẹp tài nguyên. | 06/11/2026 | 06/11/2026 | <https://000027.awsfcaj.com/vi/> |
 
 ### Kết quả đạt được tuần 6:
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Hiểu tổng quan về AWS Security Hub:
+  * Là nơi tổng hợp, sắp xếp và phân độ ưu tiên các cảnh báo bảo mật từ nhiều dịch vụ AWS (như GuardDuty, Inspector, Macie) và từ giải pháp của đối tác
+  * Hiển thị rủi ro trên trang tổng quan trực quan, tự động kiểm tra tuân thủ theo các thực nghiệm tối ưu của AWS và các tiêu chuẩn thị trường
+  * Chi phí tính theo số lần kiểm tra bảo mật và số sự kiện tấn công được tìm thấy, thường dưới 1 USD/tháng nếu chỉ dùng để thử nghiệm
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+* Thực hành Security Hub:
+  * Biết cách kích hoạt Security Hub và xem điểm từng bộ tiêu chuẩn bảo mật
+  * Dọn dẹp tài nguyên sau khi hoàn thành bài thực hành
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+* Thực hành tối ưu chi phí EC2 với AWS Lambda:
+  * Chuẩn bị môi trường (VPC, Security Group, EC2), tạo Incoming Webhook Slack, gắn tag environment_auto cho instance và tạo IAM Role cấp quyền cho Lambda
+  * Viết 2 Lambda function bằng Python: một hàm quét và tắt các EC2 instance có tag, một hàm bật lại các instance đó
+  * Lab dùng lịch theo tần suất (rate-based, ví dụ mỗi 8 và 9 giờ) để kiểm tra nhanh; thực tế production nên dùng lịch cron để chạy đúng giờ cố định (ví dụ bật 08:00, tắt 18:00 từ Thứ 2 đến Thứ 6)
+  * Kiểm tra kết quả và dọn dẹp tài nguyên sau bài lab
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Hiểu và thực hành quản lý tài nguyên bằng Tag và Resource Groups:
+  * Tag là nhãn gồm Key và Value (tùy chọn) gắn vào tài nguyên AWS, dùng để phân loại theo mục đích, chủ sở hữu hoặc môi trường và nhanh chóng xác định tài nguyên cần tìm
+  * Biết cách tạo EC2 instance kèm thẻ, quản lý và lọc tài nguyên theo thẻ trên Console, cũng như sử dụng thẻ với AWS CLI
+  * AWS Resource Groups cho phép quản lý và tự động hóa thao tác cho nhiều tài nguyên cùng lúc, tạo theo Tag hoặc theo CloudFormation stack
+  * Biết cách tạo Resource Group và dọn dẹp tài nguyên sau bài lab

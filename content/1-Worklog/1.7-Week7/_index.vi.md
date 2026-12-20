@@ -1,59 +1,47 @@
 ---
 title: "Worklog Tuần 7"
-date: 2024-01-01
-weight: 1
+date: 2026-11-13
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 7:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Ôn tập các khái niệm nền tảng về cơ sở dữ liệu, phân biệt RDBMS/NoSQL và OLTP/OLAP
+* Tìm hiểu Amazon RDS, Amazon Aurora, Amazon Redshift và Amazon ElastiCache
+* Thực hành khởi tạo RDS, sao lưu và phục hồi dữ liệu
+* Thực hành chuyển đổi schema và di chuyển cơ sở dữ liệu Oracle lên Aurora (tương thích PostgreSQL) bằng AWS SCT và AWS DMS
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --------- | ------------ | --------------- | -------------- |
+| 2 | - Ôn tập các khái niệm cơ bản về cơ sở dữ liệu:<br>&emsp; + Primary Key, Foreign Key, Index, Partition, Execution Plan, Log, Buffer.<br>&emsp; + RDBMS và NoSQL, OLTP và OLAP. | 09/11/2026 | 09/11/2026 | <http://www.youtube.com/watch?v=OOD2RwWuLRw> |
+| 3 | - Tìm hiểu Amazon RDS và Amazon Aurora:<br>&emsp; + RDS: Automated Backup, Multi-AZ, Read Replica.<br>&emsp; + Aurora: Cluster Volume, Backtrack, Fast Cloning, Global Database. | 10/11/2026 | 10/11/2026 | <http://www.youtube.com/watch?v=qbrobQZrokY> |
+| 4 | - Tìm hiểu Amazon Redshift và Amazon ElastiCache:<br>&emsp; + Redshift: kiến trúc MPP, Columnar Storage, Redshift Spectrum.<br>&emsp; + ElastiCache: Redis, Memcached, caching logic. | 11/11/2026 | 11/11/2026 | <http://www.youtube.com/watch?v=UvdiRW34aNI> |
+| 5 | - **Thực hành:** Amazon RDS<br>&emsp; + Tạo VPC, Security Group, DB Subnet Group, RDS và EC2.<br>&emsp; + Triển khai ứng dụng, sao lưu và phục hồi dữ liệu.<br>&emsp; + Dọn dẹp tài nguyên. | 12/11/2026 | 12/11/2026 | <https://000005.awsfcaj.com/vi/> |
+| 6 | - **Thực hành:** Database Schema Conversion & Migration<br>&emsp; + Chuẩn bị môi trường, cài đặt SCT.<br>&emsp; + Chuyển đổi schema Oracle sang Aurora (tương thích PostgreSQL).<br>&emsp; + Di chuyển dữ liệu bằng DMS, dọn dẹp tài nguyên. | 13/11/2026 | 13/11/2026 | <https://000043.awsfcaj.com/> |
 
 ### Kết quả đạt được tuần 7:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Nắm được các khái niệm nền tảng về cơ sở dữ liệu:
+  * Primary Key, Foreign Key, Normalization, Index, Partition, Execution Plan, Log, Buffer
+  * RDBMS (schema cố định, ACID, mở rộng dọc) và NoSQL (schema động, BASE, mở rộng ngang)
+  * OLTP phục vụ xử lý giao dịch, OLAP (Data Warehouse) phục vụ phân tích
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Hiểu Amazon RDS và Amazon Aurora:
+  * RDS là dịch vụ cơ sở dữ liệu quan hệ được quản lý, dùng cho OLTP, hỗ trợ Automated Backup, Multi-AZ (đồng bộ, failover tự động) và Read Replica (bất đồng bộ, giảm tải đọc)
+  * Aurora sao chép ở tầng lưu trữ trên 3 AZ, không có replication lag, hiệu năng cao hơn RDS, có thêm Backtrack, Fast Cloning, Global Database
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+* Hiểu Amazon Redshift và Amazon ElastiCache:
+  * Redshift là kho dữ liệu cho OLAP, dùng kiến trúc MPP và lưu trữ dạng cột, Redshift Spectrum truy vấn dữ liệu trên S3
+  * ElastiCache là bộ nhớ đệm (Redis, Memcached) đặt trước DB để tăng tốc độ đọc, cần tự thiết kế caching logic
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+* Thực hành Amazon RDS:
+  * Biết cách tạo RDS trong VPC với DB Subnet Group, kết nối với ứng dụng trên EC2
+  * Biết cách sao lưu, phục hồi bằng Snapshot và dọn dẹp tài nguyên
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Thực hành chuyển đổi schema và di chuyển dữ liệu:
+  * SCT chuyển đổi schema và code object sang định dạng tương thích với DB đích
+  * DMS di chuyển dữ liệu từ nguồn sang đích trong khi DB nguồn vẫn hoạt động
+  * Biết quy trình: cài SCT, chuyển đổi schema, tạo replication instance, endpoint, migration task, kiểm tra dữ liệu và dọn dẹp tài nguyên

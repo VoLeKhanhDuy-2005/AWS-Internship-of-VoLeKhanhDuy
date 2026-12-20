@@ -1,31 +1,77 @@
 ---
 title: "Blog 2"
 date: 2024-01-01
-weight: 1
+weight: 2
 chapter: false
 pre: " <b> 3.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# SESSION POLICIES IN AMAZON EKS POD IDENTITY
+# BUILDING A CONTEXTUAL CHATBOT WITH AMAZON BEDROCK KNOWLEDGE BASES
 
-Amazon EKS Pod Identity has recently added the session policies feature, allowing you to narrow IAM permissions flexibly and precisely for each pod without needing to create many separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+**Author:** [Văn Phú Hiền](https://www.facebook.com/profile.php?id=100038574930966)
 
-Key points to know:
+A chatbot that can only answer basic questions has limited value. To be truly useful, a chatbot needs to answer based on a company's internal data. This post summarizes and shares a solution for building a chatbot with Amazon Bedrock Knowledge Bases.
 
-* A session policy is an inline IAM policy specified when creating or updating a Pod Identity association.
-* Effective permissions = intersection between the IAM role permissions and the session policy → the session policy can only narrow permissions, not expand them.
-* Helps avoid over-permissioning when reusing a single IAM role for multiple workloads with different needs.
-* Supports both same-account and cross-account (via IAM role chaining).
-* Significantly reduces the number of IAM roles that need to be managed, helping avoid hitting IAM quota limits in large clusters.
-* Easily configured through the AWS Management Console, AWS CLI, or AWS SDK when creating an association between a Kubernetes ServiceAccount and an IAM role.
+### 1. RAG AND THE CHALLENGES OF BUILDING IT YOURSELF
 
-This feature is especially useful when you have many applications running on the same IAM role but need different permission restrictions (for example: one pod only reads a specific S3 bucket, another pod only calls certain APIs).
+Retrieval Augmented Generation (RAG) combines an LLM with a step that retrieves information from a private data store, keeping answers grounded in real data and reducing "hallucination". RAG consists of two flows:
 
-...Image...
+- **Data ingestion:** Documents are split into chunks, converted into embeddings, and stored in a vector database.
+- **Answer generation:** The question is converted into an embedding, the most similar chunks are found and added to the prompt so that the LLM can answer.
 
-...Link...
+Building RAG yourself requires managing many components (vector database, retrieval, prompt, model) and choosing the chunk size, generating embeddings, and so on. This preparation can take several weeks.
 
-...Guide...
+### 2. AMAZON BEDROCK KNOWLEDGE BASES
+
+This is a fully managed, serverless service:
+
+- The StartIngestionJob API automatically splits chunks, creates embeddings, and writes them to the vector index.
+- The RetrieveAndGenerate API retrieves the relevant chunks and calls the LLM to answer.
+- All retrieved information comes with source citations.
+- Supports short-term conversation memory through sessionId.
+
+### 3. SOLUTION ARCHITECTURE
+
+**Data ingestion flow:**
+
+1. Upload documents to Amazon S3.
+2. S3 triggers AWS Lambda to synchronize with the knowledge base.
+3. Lambda calls StartIngestionJob. Documents are split into chunks, converted into embeddings with Amazon Titan, and stored in Amazon OpenSearch Serverless.
+
+**Question-answering flow:**
+
+1. The user enters a question in the React interface.
+2. The request goes through Amazon API Gateway to Lambda, which calls RetrieveAndGenerate.
+3. The question is converted into a vector, similar chunks are found, added to the prompt, and sent to the LLM.
+4. The answer and citations are displayed to the user.
+
+![Amazon Bedrock Knowledge Bases Chatbot solution architecture](/images/3-BlogsPosted/post2_1.jpg)
+
+### 4. DEPLOYMENT
+
+1. Enable access to the Titan Embeddings G1 - Text and Claude Instant 1.2 models in Bedrock.
+2. Install the AWS CLI, AWS CDK, Node.js 20.x, and Docker.
+3. Clone the aws-samples/amazon-bedrock-rag repo, go to the backend folder, run npm install then cdk deploy --context allowedip="x.x.x.x/32". Note the two outputs: APIGatewayUrl and DocsBucketName.
+4. Upload Amazon's shareholder letters to the DocsBucketName bucket.
+5. Go to the frontend folder, run npm install and npm run start, enter the API Gateway URL, then ask questions.
+
+![CDK BackendStack deployment result](/images/3-BlogsPosted/post2_2.jpg)
+
+### 5. RESULTS
+
+Example: Asking "What is AWS year-over-year revenue in 2022?", the chatbot answers that AWS revenue grew 29%. Thanks to sessionId, the chatbot also understands follow-up questions such as "and, 2021?" without needing the context repeated.
+
+Note: Run cdk destroy to delete the resources after trying it out, to avoid incurring costs.
+
+![Chatbot Q&A result with source citations](/images/3-BlogsPosted/post2_3.jpg)
+
+### 6. CONCLUSION
+
+Amazon Bedrock Knowledge Bases makes it possible to build a serverless RAG system without having to handle chunking, embeddings, or the retrieval infrastructure yourself, so the development team can focus on business logic and user experience.
+
+### REFERENCES
+
+- [AWS: Build a contextual chatbot application using Amazon Bedrock Knowledge Bases](https://aws.amazon.com/blogs/machine-learning/build-a-contextual-chatbot-application-using-knowledge-bases-for-amazon-bedrock/)
+- [AWS: Amazon Bedrock Knowledge Bases](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html)
+- [GitHub: aws-samples/amazon-bedrock-rag](https://github.com/aws-samples/amazon-bedrock-rag)
+- [Original post on AWS Study Group](https://web.facebook.com/groups/awsstudygroupfcj/posts/2370335717064720)
