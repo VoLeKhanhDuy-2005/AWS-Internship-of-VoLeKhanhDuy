@@ -8,8 +8,8 @@ pre: " <b> 4.3. </b> "
 
 # Bài thu hoạch “FCAJ X FPTU: CLOUD MASTERY”
 - Thời gian: 09:00 - 12/12/2026
-- Địa điểm: Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh
-- Vai trò tham gia: Người tham dự
+- Địa điểm: Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh
+- Vai trò tham gia: Người tham dự
 
 ### Mục Đích Của Sự Kiện
 
